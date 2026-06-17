@@ -15,7 +15,7 @@ const toneColors: Record<string, string> = {
 export default function ProductPage({ params }: { params: Promise<{ key: string }> }) {
   const resolvedParams = use(params);
   const map = getCatalogMap();
-  const product = map[resolvedParams.key];
+  const product = map[decodeURIComponent(resolvedParams.key)];
   if (!product) notFound();
 
   const [qty, setQty] = useState(1);
@@ -92,13 +92,13 @@ export default function ProductPage({ params }: { params: Promise<{ key: string 
             <div className="shop-grid">
               {related.map(p => (
                 <div key={p.key} className="card reveal">
-                  <Link href={`/product/${p.key}`}>
+                  <Link href={`/product/${encodeURIComponent(p.key)}`}>
                     <div className="card__media frame" style={{ background: toneColors[p.tone] }}>
                       <div className="ph ph-bottle" style={{ background: "rgba(255,255,255,.06)" }} />
                     </div>
                   </Link>
                   <span className="card__type">{p.type}</span>
-                  <Link href={`/product/${p.key}`}><h3>{p.title}</h3></Link>
+                  <Link href={`/product/${encodeURIComponent(p.key)}`}><h3>{p.title}</h3></Link>
                   <div className="card__foot">
                     <span className="card__price">{fmt(p.price)}</span>
                     <AddToCartButton productKey={p.key} title={p.title} />

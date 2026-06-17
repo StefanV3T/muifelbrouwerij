@@ -96,14 +96,14 @@ export default function Webshop() {
             <div className="shop-grid">
               {products.map(p => (
                 <div key={p.key} className="card">
-                  <Link href={`/product/${p.key}`}>
+                  <Link href={`/product/${encodeURIComponent(p.key)}`}>
                     <div className="card__media frame" style={{ background: toneColors[p.tone] }}>
                       <div className="ph ph-bottle" style={{ background: "rgba(255,255,255,.06)" }} />
                       {p.badge && <span className="badge">{p.badge}</span>}
                     </div>
                   </Link>
                   <span className="card__type">{p.type}</span>
-                  <Link href={`/product/${p.key}`}>
+                  <Link href={`/product/${encodeURIComponent(p.key)}`}>
                     <h3>{p.title}</h3>
                   </Link>
                   <p style={{ fontSize: 13, color: "var(--ink-soft)", marginTop: 6, flexGrow: 1 }}>{p.blurb}</p>
